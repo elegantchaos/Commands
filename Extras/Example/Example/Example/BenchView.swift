@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The bench's pages in a split view, and the timer that toggles the bench state.
+/// The bench's pages in a split view.
 struct BenchView: View {
   /// The command centre shared by every page.
   let centre: ExampleCentre
@@ -28,12 +28,6 @@ struct BenchView: View {
     } detail: {
       BenchPageView(page: page ?? .toolbar, centre: centre, undoManagerCentre: undoManagerCentre)
     }
-    .task(runToggling)
-  }
-
-  /// Runs the bench state's timer for as long as the view is shown.
-  private func runToggling() async {
-    await centre.bench.runToggling()
   }
 }
 

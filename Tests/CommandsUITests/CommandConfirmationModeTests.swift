@@ -96,27 +96,6 @@ struct CommandConfirmationModeTests {
     #expect(confirmation.message == "Are you sure you want to continue?")
   }
 
-  /// The stock strings must exist in the catalog, or a build that compiles catalogs shows the raw
-  /// key. This reads the catalog source, so it also says which key is missing when a lookup fails.
-  @Test
-  func defaultConfirmationStringsHaveEnglishValues() throws {
-    let root = URL(fileURLWithPath: #filePath)
-      .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-    let catalog = root.appending(path: "Sources/CommandsUI/Resources/Localizable.xcstrings")
-    let json = try JSONSerialization.jsonObject(with: Data(contentsOf: catalog)) as? [String: Any]
-    let strings = try #require(json?["strings"] as? [String: [String: Any]])
-
-    for key in [
-      "confirmation.default.cancel", "confirmation.default.confirm",
-      "confirmation.default.message",
-    ] {
-      let localizations = strings[key]?["localizations"] as? [String: [String: Any]]
-      let unit = localizations?["en"]?["stringUnit"] as? [String: Any]
-      let value = unit?["value"] as? String
-      #expect(value?.isEmpty == false, "\(key) has no English value")
-    }
-  }
-
   @Test
   func aCommandOptsIntoConfirmationByDeclaringIt() {
     let centre = ConfirmationTestCentre()

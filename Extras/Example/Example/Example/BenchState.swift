@@ -8,7 +8,7 @@ import Observation
 
 /// State the bench's commands read their availability from.
 ///
-/// `isEnabled` and `isVisible` flip on a timer while their toggling switches are on, so commands
+/// `isEnabled` and `isVisible` flip every 1.5 seconds while their toggling switches are on, so commands
 /// that follow them change availability while the user watches the controls that show them.
 /// They are independent, so a change of enabled state can be watched without items appearing or
 /// disappearing at the same moment.
@@ -26,13 +26,21 @@ final class BenchState {
   /// Whether the timer flips `isVisible`.
   var isTogglingVisible = false
 
-  /// Flips each value whose toggling is on every `interval`, until the calling task is cancelled.
-  func runToggling(every interval: Duration = .seconds(1.5)) async {
-    while !Task.isCancelled {
-      try? await Task.sleep(for: interval)
-      if isTogglingEnabled { isEnabled.toggle() }
-      if isTogglingVisible { isVisible.toggle() }
+  /// Starts the timer, which belongs to the state, so every window sees the same flips.
+  init() {
+    Task { [weak self] in
+      while !Task.isCancelled {
+        try? await Task.sleep(for: .seconds(1.5))
+        guard let self else { return }
+        flip()
+      }
     }
+  }
+
+  /// Flips each value whose toggling is on.
+  private func flip() {
+    if isTogglingEnabled { isEnabled.toggle() }
+    if isTogglingVisible { isVisible.toggle() }
   }
 }
 

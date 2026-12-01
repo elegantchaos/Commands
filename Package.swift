@@ -62,6 +62,9 @@ let package = Package(
         "Commands",
         "CommandsUI",
         .product(name: "Icons", package: "Icons"),
+      ],
+      resources: [
+        .process("Resources")
       ]
     ),
 

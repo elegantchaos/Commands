@@ -105,9 +105,16 @@ extension CommandWithUI {
     )
   }
 
-  /// By default, the help string is looked up using the command ID.
+  /// By default, the help string is the localized entry for `"<id>.help"` in the command's
+  /// bundle, or nil when the bundle has no such entry, so a control never shows the raw key.
+  ///
+  /// An entry that exists but is not translated into the user's language falls back to the
+  /// development language, as other lookups do.
   public func help(centre: Centre) -> String? {
-    String(localized: String.LocalizationValue(id + ".help"), bundle: bundle)
+    let key = id + ".help"
+    let missing = "\u{1}\(key)"
+    let help = bundle.localizedString(forKey: key, value: missing, table: nil)
+    return help == missing ? nil : help
   }
 
   /// By default, use the main bundle for localization and resources.
