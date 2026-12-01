@@ -9,11 +9,11 @@ import Foundation
 import Icons
 
 /// Decrements the count, registering an increment with the undo manager it was invoked with.
-struct DecrementCountCommand: CommandWithUndo, CommandWithUI {
-  /// Centre type, declared because inference cannot resolve two commands that undo each other.
-  typealias Centre = UndoManagerExampleCentre
-
-  /// Output type, declared for the same reason as `Centre`.
+struct DecrementCountCommand<Centre: ExampleServiceProvider & CommandCentreWithUndo>:
+  CommandWithUndo,
+  CommandWithUI
+{
+  /// Output type, declared because inference cannot resolve two commands that undo each other.
   typealias Output = Void
 
   /// Stable identifier for the command.
@@ -23,27 +23,27 @@ struct DecrementCountCommand: CommandWithUndo, CommandWithUI {
   weak var undoManager: UndoManager?
 
   /// Returns the name shown on the command's button and in undo titles.
-  func name(centre: UndoManagerExampleCentre) -> String {
+  func name(centre: Centre) -> String {
     "Decrement"
   }
 
   /// The example commands have no help text.
-  func help(centre: UndoManagerExampleCentre) -> String? {
+  func help(centre: Centre) -> String? {
     nil
   }
 
   /// Returns the icon shown on the command's button.
-  func icon(centre: UndoManagerExampleCentre) -> Icon {
+  func icon(centre: Centre) -> Icon {
     Icon("minus.circle")
   }
 
   /// Decrements the count.
-  func performSynchronously(centre: UndoManagerExampleCentre) {
+  func performSynchronously(centre: Centre) {
     centre.service.decrementDone()
   }
 
   /// Returns the command that increments the count again.
-  func undoCommand(centre: UndoManagerExampleCentre) -> IncrementCountCommand {
+  func undoCommand(centre: Centre) -> IncrementCountCommand<Centre> {
     IncrementCountCommand(undoManager: undoManager)
   }
 }

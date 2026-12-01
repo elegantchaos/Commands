@@ -130,7 +130,7 @@ struct TestCentreTests {
     let centre = TestCentre()
     let command = TestCommand()
     #expect(centre.availability(command) == .enabled)
-    #expect(!centre.testRan)
+    #expect(centre.testRan == false)
     #expect(centre.startedCommandIDs.isEmpty)
     #expect(centre.finishedCommandIDs.isEmpty)
 
@@ -161,7 +161,7 @@ struct TestCentreTests {
       try await centre.perform(command)
     }
 
-    #expect(!centre.testRan)
+    #expect(centre.testRan == false)
     #expect(centre.startedCommandIDs.isEmpty)
     #expect(centre.finishedCommandIDs.isEmpty)
   }
@@ -257,7 +257,7 @@ struct TestCentreTests {
   @Test func testProtocolCommand() async throws {
     let centre = TestCentre()
 
-    #expect(!centre.didTheThing)
+    #expect(centre.didTheThing == false)
     try await centre.perform(ProtocolCommand())
     #expect(centre.didTheThing)
   }

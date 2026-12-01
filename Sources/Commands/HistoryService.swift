@@ -6,15 +6,6 @@
 import Foundation
 import Observation
 
-/// Errors reported while performing a history operation.
-public enum HistoryServiceError: Error, Equatable, Sendable {
-  /// An undo or redo operation is already in progress.
-  case historyOperationInProgress
-
-  /// A forward command must finish before a history operation can begin.
-  case forwardCommandInProgress
-}
-
 /// A lightweight, observable history of reversible commands.
 ///
 /// The cursor separates completed history from entries that can be redone.

@@ -9,7 +9,10 @@ import Foundation
 import Icons
 
 /// Increments the count, registering a decrement with the undo manager it was invoked with.
-struct IncrementCountCommand: CommandWithUndo, CommandWithUI {
+struct IncrementCountCommand<Centre: ExampleServiceProvider & CommandCentreWithUndo>:
+  CommandWithUndo,
+  CommandWithUI
+{
   /// Stable identifier for the command.
   let id = "com.elegantchaos.commands.increment"
 
@@ -17,27 +20,27 @@ struct IncrementCountCommand: CommandWithUndo, CommandWithUI {
   weak var undoManager: UndoManager?
 
   /// Returns the name shown on the command's button and in undo titles.
-  func name(centre: UndoManagerExampleCentre) -> String {
+  func name(centre: Centre) -> String {
     "Increment"
   }
 
   /// The example commands have no help text.
-  func help(centre: UndoManagerExampleCentre) -> String? {
+  func help(centre: Centre) -> String? {
     nil
   }
 
   /// Returns the icon shown on the command's button.
-  func icon(centre: UndoManagerExampleCentre) -> Icon {
+  func icon(centre: Centre) -> Icon {
     Icon("plus.circle")
   }
 
   /// Increments the count.
-  func performSynchronously(centre: UndoManagerExampleCentre) {
+  func performSynchronously(centre: Centre) {
     centre.service.incrementDone()
   }
 
   /// Returns the command that decrements the count again.
-  func undoCommand(centre: UndoManagerExampleCentre) -> DecrementCountCommand {
+  func undoCommand(centre: Centre) -> DecrementCountCommand<Centre> {
     DecrementCountCommand(undoManager: undoManager)
   }
 }

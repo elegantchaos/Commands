@@ -25,18 +25,31 @@ import SwiftUI
       self.rawValue = rawValue
     }
 
+    /// The Command key.
     public static let command = CommandModifiers(rawValue: 1 << 0)
+
+    /// The Option key.
     public static let option = CommandModifiers(rawValue: 1 << 1)
+
+    /// The Shift key.
     public static let shift = CommandModifiers(rawValue: 1 << 2)
+
+    /// The Control key.
     public static let control = CommandModifiers(rawValue: 1 << 3)
   }
 
+  /// The key of a shortcut, as a string on platforms without keyboard shortcuts.
   public typealias CommandKey = String
 
 #else
 
+  /// A command's keyboard shortcut.
   public typealias CommandShortcut = KeyboardShortcut
+
+  /// The modifier keys of a command's shortcut.
   public typealias CommandModifiers = EventModifiers
+
+  /// The key of a command's shortcut.
   public typealias CommandKey = KeyEquivalent
 #endif
 
