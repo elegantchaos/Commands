@@ -42,7 +42,7 @@ struct ImportFilesCommand<Centre: BenchItemsProvider>: ImporterCommand {
   func confirmation(centre: Centre) -> CommandConfirmation? {
     guard confirms, case .chosen(let urls) = state else { return nil }
     return CommandConfirmation(
-      title: "Import \(urls.count) files?",
+      title: urls.count == 1 ? "Import 1 file?" : "Import \(urls.count) files?",
       cancel: "Cancel",
       message: "This replaces the files imported before.",
       confirm: "Import"

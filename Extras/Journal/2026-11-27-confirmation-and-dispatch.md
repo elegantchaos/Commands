@@ -13,3 +13,7 @@ Undo and redo still perform commands without confirmation, in both History and `
 ## Validation
 
 `agt validate --target CommandsUI` passes on macOS. The UIKit tests run only on iOS: the package's unit tests pass on the iOS 27.2 simulator through the example's "Full Validation" test plan, including the three new delegate tests. The importer confirmation has no automated test, because it sits behind SwiftUI's file importer.
+
+## Example pages
+
+The example bench has a Confirmation page and an Import page, and its window has a `CommandsHost`. UI tests check the Confirmation page's dialog, hosted menu and unconfirmed paths on iOS; on iOS 27 the dialog is a popover with no Cancel button, so the tests cancel by tapping outside it. The Import page was checked by hand on the iOS 27.2 simulator, with test files placed in the Files app's On My iPhone storage, and in a macOS VM, using the shared build folder: each importer imports, the confirming ones ask after the picker closes, and cancelling imports nothing. That check found "Import 1 files?", now "Import 1 file?".
