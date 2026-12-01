@@ -1,5 +1,6 @@
 # Development Journal
 
+- [2026-12-01 — Review fixes for controls, History, importers and dynamic buttons](2026-12-01-review-controls.md) — Findings 8, 9, 10, 14, 15 and the reassessment's third.
 - [2026-11-27 — Full Review of Commands](2026-11-27-full-review-commands.md) — Rechecked the release blockers and validation after merging main.
 - [2026-11-27 — Confirmation and menu dispatch](2026-11-27-confirmation-and-dispatch.md)
 - [2026-11-27 — History rename and UndoManager undo](2026-11-27-history-and-undomanager.md)

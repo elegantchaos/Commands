@@ -25,18 +25,31 @@ import SwiftUI
       self.rawValue = rawValue
     }
 
+    /// The Command key.
     public static let command = CommandModifiers(rawValue: 1 << 0)
+
+    /// The Option key.
     public static let option = CommandModifiers(rawValue: 1 << 1)
+
+    /// The Shift key.
     public static let shift = CommandModifiers(rawValue: 1 << 2)
+
+    /// The Control key.
     public static let control = CommandModifiers(rawValue: 1 << 3)
   }
 
+  /// The key of a shortcut, as a string on platforms without keyboard shortcuts.
   public typealias CommandKey = String
 
 #else
 
+  /// A command's keyboard shortcut.
   public typealias CommandShortcut = KeyboardShortcut
+
+  /// The modifier keys of a command's shortcut.
   public typealias CommandModifiers = EventModifiers
+
+  /// The key of a command's shortcut.
   public typealias CommandKey = KeyEquivalent
 #endif
 
@@ -86,15 +99,22 @@ extension CommandWithUI {
   public func defaultConfirmation(centre: Centre) -> CommandConfirmation {
     CommandConfirmation(
       title: name(centre: centre),
-      cancel: String(localized: "confirmation.default.cancel", bundle: .module),
-      message: String(localized: "confirmation.default.message", bundle: .module),
-      confirm: String(localized: "confirmation.default.confirm", bundle: .module)
+      cancel: String(localized: .confirmationDefaultCancel),
+      message: String(localized: .confirmationDefaultMessage),
+      confirm: String(localized: .confirmationDefaultConfirm)
     )
   }
 
-  /// By default, the help string is looked up using the command ID.
+  /// By default, the help string is the localized entry for `"<id>.help"` in the command's
+  /// bundle, or nil when the bundle has no such entry, so a control never shows the raw key.
+  ///
+  /// An entry that exists but is not translated into the user's language falls back to the
+  /// development language, as other lookups do.
   public func help(centre: Centre) -> String? {
-    String(localized: String.LocalizationValue(id + ".help"), bundle: bundle)
+    let key = id + ".help"
+    let missing = "\u{1}\(key)"
+    let help = bundle.localizedString(forKey: key, value: missing, table: nil)
+    return help == missing ? nil : help
   }
 
   /// By default, use the main bundle for localization and resources.

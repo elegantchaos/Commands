@@ -9,8 +9,9 @@ import SwiftUI
 
 /// A button that performs the next redo action held by a history service.
 ///
-/// The button remains visible but disabled when there is no redo action. It is
-/// hidden only when the pending action reports `.hidden` availability.
+/// The button follows the service's `redoAvailability`: it remains visible but disabled when
+/// there is no redo action or the service would refuse one, and is hidden only when the pending redo action
+/// reports `.hidden` availability.
 @MainActor
 public struct HistoryRedoButton: View {
   /// History service that owns the pending redo action.
@@ -36,7 +37,7 @@ public struct HistoryRedoButton: View {
   /// Renders the pending redo action unless it is hidden.
   public var body: some View {
     let entry = historyService.nextRedo
-    let availability = entry?.availability() ?? .disabled
+    let availability = historyService.redoAvailability
     let presentation = showsCommandPresentation ? entry?.presentation : nil
 
     Button(role: role, action: performRedo) {
@@ -44,8 +45,7 @@ public struct HistoryRedoButton: View {
     }
     .commandPresentation(
       availability: availability,
-      help: presentation?.help,
-      isPerforming: historyService.isRedoing
+      help: presentation?.help
     )
   }
 
@@ -53,14 +53,11 @@ public struct HistoryRedoButton: View {
   @ViewBuilder private func label(presentation: HistoryEntryPresentation?) -> some View {
     if let presentation {
       Label(
-        String.localizedStringWithFormat(
-          String(localized: "action.redo", bundle: #bundle),
-          presentation.name
-        ),
+        String(localized: .actionRedo(action: presentation.name)),
         icon: presentation.icon
       )
     } else {
-      Text("action.redo.simple", bundle: #bundle)
+      Text(.actionRedoSimple)
     }
   }
 

@@ -6,15 +6,17 @@
 import SwiftUI
 
 extension ToolbarContent {
-  /// Hides the content on macOS while `isHidden` is true, so a hidden command leaves no slot.
+  /// Hides the content while `isHidden` is true, so a hidden command leaves no slot.
   ///
-  /// Other platforms have no way to hide toolbar content, so there the content is unchanged and
-  /// a hidden command leaves an empty item.
+  /// Toolbar content can be hidden on macOS, on iOS and visionOS 26.4 and later, and on tvOS and
+  /// watchOS 27.2 and later. Earlier systems show the content unchanged, so there a hidden command
+  /// leaves an empty item.
+  @ToolbarContentBuilder
   func commandHidden(_ isHidden: Bool) -> some ToolbarContent {
-    #if os(macOS)
+    if #available(iOS 26.4, tvOS 27.2, watchOS 27.2, visionOS 26.4, *) {
       hidden(isHidden)
-    #else
+    } else {
       self
-    #endif
+    }
   }
 }

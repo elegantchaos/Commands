@@ -25,7 +25,7 @@ extension CommandCentre {
   /// Returns a button for the given command with custom content, or nothing when it is hidden.
   @ViewBuilder public func button<C: CommandWithUI, Content: View>(
     _ command: C, role: ButtonRole? = nil, confirmation: CommandConfirmationMode? = nil,
-    content: @escaping () -> Content
+    content: () -> Content
   ) -> some View where C.Centre == Self {
     CommandButton(command: command, centre: self, role: role, confirmation: confirmation) { _ in
       content()
@@ -35,7 +35,7 @@ extension CommandCentre {
   /// Returns a button that passes the command into the content builder, or nothing when it is hidden.
   @ViewBuilder public func button<C: CommandWithUI, Content: View>(
     _ command: C, role: ButtonRole? = nil, confirmation: CommandConfirmationMode? = nil,
-    content: @escaping (C) -> Content
+    content: (C) -> Content
   ) -> some View where C.Centre == Self {
     CommandButton(
       command: command, centre: self, role: role, confirmation: confirmation,
@@ -89,7 +89,7 @@ extension CommandCentre {
   /// `toolbarItem(_:placement:confirmation:)` describes.
   public func toolbarItem<C: CommandWithUI, Content: View>(
     _ command: C, placement: ToolbarItemPlacement = .automatic,
-    confirmation: CommandConfirmationMode? = nil, @ViewBuilder content: @escaping () -> Content
+    confirmation: CommandConfirmationMode? = nil, @ViewBuilder content: () -> Content
   ) -> CommandToolbarItem<C, Self, Content> where C.Centre == Self {
     CommandToolbarItem(
       command: command, centre: self, placement: placement, confirmation: confirmation
@@ -110,7 +110,7 @@ extension CommandCentre {
   /// `toolbarItemGroup(_:placement:confirmation:)` describes.
   public func toolbarItemGroup<C: CommandWithUI, Content: View>(
     _ command: C, placement: ToolbarItemPlacement = .automatic,
-    confirmation: CommandConfirmationMode? = nil, @ViewBuilder content: @escaping () -> Content
+    confirmation: CommandConfirmationMode? = nil, @ViewBuilder content: () -> Content
   ) -> CommandToolbarItemGroup<C, Self, Content> where C.Centre == Self {
     CommandToolbarItemGroup(
       command: command, centre: self, placement: placement, confirmation: confirmation
@@ -120,23 +120,25 @@ extension CommandCentre {
   /// Returns a labelled button for the given command, or nothing when it is hidden.
   /// When the button is pressed, an importer sheet is shown.
   /// When the import is confirmed, the command is performed with the selected URLs.
+  @available(watchOS, unavailable)
+  @available(tvOS, unavailable)
   @ViewBuilder public func importer<C: CommandWithUI>(_ command: C, role: ButtonRole? = nil)
     -> some View where C: ImporterCommand, C.Centre == Self
   {
     ImporterCommandButton(command: command, centre: self, role: role)
   }
 
-  /// Returns a button that shows an importer sheet when activated.
+  /// Returns a button, for a context menu, that puts `command` in `request` when pressed.
   ///
-  /// Note that this button builds on watchOS/tvOS, but the importer sheet
-  /// itself is not available on those platforms, so the button will not do
-  /// anything when pressed.
+  /// Attach an `ImporterCommandModifier` with the same binding to the view that owns the menu;
+  /// it shows the importer and performs the command.
+  @available(watchOS, unavailable)
+  @available(tvOS, unavailable)
   @ViewBuilder public func importerButton<C: ImporterCommand>(
     _ command: C,
-    isShowingImportSheet: Binding<Bool>
+    request: Binding<C?>
   ) -> some View where C.Centre == Self {
-    ImporterCommandShowButton(
-      command: command, centre: self, isShowingImportSheet: isShowingImportSheet)
+    ImporterCommandShowButton(command: command, centre: self, request: request)
   }
 }
 

@@ -1,20 +1,14 @@
 # Commands
 
-`Commands` is the core, UI-independent command framework in this package. It
-models application actions, their availability and execution, with optional
-undo and redo.
+`Commands` is the core, UI-independent command framework in this package. It models application actions, their availability and execution, with optional undo and redo.
 
-For package-level guidance, see the [root README](../../README.md). For UI
-metadata and controls, see [CommandsUI](../CommandsUI/README.md).
+For package-level guidance, see the [root README](../../README.md). For UI metadata and controls, see [CommandsUI](../CommandsUI/README.md).
 
 ## Core model
 
-- `Command` defines an asynchronous application action. Commands depend on the
-  smallest `CommandCentre` protocol that provides their required services.
-- `CommandCentre` evaluates availability, performs commands, and offers
-  lifecycle hooks for centres that track running commands.
-- `CommandAvailability` lets callers distinguish enabled, disabled, hidden, and
-  running states.
+- `Command` defines an asynchronous application action. Commands depend on the smallest `CommandCentre` protocol that provides their required services.
+- `CommandCentre` evaluates availability, performs commands, and offers lifecycle hooks for centres that track running commands.
+- `CommandAvailability` lets callers distinguish enabled, disabled, hidden, and running states.
 
 ## Define a command
 
@@ -36,11 +30,7 @@ struct SignOutCommand<C: SessionCommands>: Command {
 }
 ```
 
-Call `try await centre.perform(command)` when the caller needs the result or
-error. `performWithoutWaiting(_:)` starts an unstructured task and reports any
-error to the centre through `recordFailedCommand(_:error:)`. The default
-implementation logs it; a centre with a user-facing error surface, such as a
-status bar, overrides it to show the error there.
+Call `try await centre.perform(command)` when the caller needs the result or error. `performWithoutWaiting(_:)` starts an unstructured task and reports any error to the centre through `recordFailedCommand(_:error:)`. The default implementation logs it; a centre with a user-facing error surface, such as a status bar, overrides it to show the error there.
 
 ## Undo support
 
@@ -104,7 +94,7 @@ final class SessionCentre: SessionCommands, CommandCentreWithHistory {
 }
 ```
 
-The centre asks for the reversal after the command succeeds, so the reversal can capture state the command produced. `HistoryService` uses cursor-based semantics: undo creates the operation for redo, redo restores the operation for undo, and a new forward command discards the redo branch. While an undo or redo is in progress, forward commands are disabled, and history operations wait for running forward commands to finish. Recording a step directly with `recordUndo(_:of:centre:)` throws while an undo or redo is in progress. History entries hold their centre weakly, so a centre's history does not keep it alive. See the [concurrency design](../../Extras/Documentation/Concurrency.md) for the execution and re-entrancy invariants. `CommandsUI` provides buttons that perform the next undo and redo.
+The centre asks for the reversal after the command succeeds, so the reversal can capture state the command produced. `HistoryService` uses cursor-based semantics: undo creates the operation for redo, redo restores the operation for undo, and a new forward command discards the redo branch. While an undo or redo is in progress, forward commands are disabled, and undo or redo requests made while forward commands are running are rejected with `HistoryServiceError.forwardCommandInProgress`. `undoAvailability` and `redoAvailability` report whether a request would be accepted now, so controls can disable themselves instead of offering a step the service will refuse. Recording a step directly with `recordUndo(_:of:centre:)` throws while an undo or redo is in progress. History entries hold their centre weakly, so a centre's history does not keep it alive. See the [concurrency design](../../Extras/Documentation/Concurrency.md) for the execution and re-entrancy invariants. `CommandsUI` provides buttons that perform the next undo and redo.
 
 ### Commands that reverse each other
 
@@ -120,5 +110,4 @@ struct DecrementCommand: CommandWithUndo {
 
 ## Dependency
 
-`Commands` depends on [Logger](https://github.com/elegantchaos/Logger) for
-execution diagnostics.
+`Commands` depends on [Logger](https://github.com/elegantchaos/Logger) for execution diagnostics.

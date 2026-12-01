@@ -28,7 +28,7 @@ private struct CommandPresentationModifier: ViewModifier {
 
   /// Applies the command presentation without re-evaluating command state.
   func body(content: Content) -> some View {
-    if availability != .hidden {
+    if availability.isHidden == false {
       content
         .disabled(availability != .enabled || isPerforming)
         #if !os(watchOS) && !os(tvOS)

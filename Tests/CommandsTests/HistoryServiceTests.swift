@@ -367,6 +367,8 @@ struct HistoryServiceTests {
     }
     #expect(centre.historyService.isUndoing)
     #expect(centre.historyService.isRedoing == false)
+    #expect(centre.historyService.undoAvailability == .running)
+    #expect(centre.historyService.redoAvailability == .disabled)
     #expect(centre.historyService.hasUndo)
     #expect(centre.availability(UndoableTestCommand()) == .disabled)
 
@@ -432,7 +434,7 @@ struct HistoryServiceTests {
     #expect(service.hasUndo)
   }
 
-  /// Verifies that history operations wait for previously started forward commands.
+  /// Verifies that history operations are rejected, and reported unavailable, while a forward command runs.
   @Test func historyOperationIsRejectedWhileForwardCommandIsRunning() async throws {
     let centre = HistoryTestCentre()
     let gate = UndoGate()
@@ -447,12 +449,34 @@ struct HistoryServiceTests {
       try await centre.historyService.performUndo()
     }
     #expect(centre.historyService.hasUndo)
+    #expect(centre.historyService.undoAvailability == .disabled)
 
     gate.release()
     try await forwardCommand.value
+    #expect(centre.historyService.undoAvailability == .enabled)
 
     try await centre.historyService.performUndo()
     #expect(centre.performedCommandIDs == ["undo.pending"])
+  }
+
+  /// Verifies that each direction's availability follows its pending entry: disabled with no
+  /// entry, and otherwise the entry's own availability, including hidden.
+  @Test func directionAvailabilityFollowsThePendingEntry() async throws {
+    let centre = HistoryTestCentre()
+    #expect(centre.historyService.undoAvailability == .disabled)
+    #expect(centre.historyService.redoAvailability == .disabled)
+
+    try centre.historyService.recordUndo(
+      UndoCommand(id: "undo.hidden", reportedAvailability: .hidden, reversalID: "redo.hidden"),
+      centre: centre)
+    #expect(centre.historyService.undoAvailability == .hidden)
+    #expect(centre.historyService.redoAvailability == .disabled)
+
+    try centre.historyService.recordUndo(
+      UndoCommand(id: "undo.shown", reversalID: "redo.shown"), centre: centre)
+    try await centre.historyService.performUndo()
+    #expect(centre.historyService.undoAvailability == .hidden)
+    #expect(centre.historyService.redoAvailability == .enabled)
   }
 
   /// Verifies that one history service cannot use another service's active context.

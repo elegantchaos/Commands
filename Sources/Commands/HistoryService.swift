@@ -6,15 +6,6 @@
 import Foundation
 import Observation
 
-/// Errors reported while performing a history operation.
-public enum HistoryServiceError: Error, Equatable, Sendable {
-  /// An undo or redo operation is already in progress.
-  case historyOperationInProgress
-
-  /// A forward command must finish before a history operation can begin.
-  case forwardCommandInProgress
-}
-
 /// A lightweight, observable history of reversible commands.
 ///
 /// The cursor separates completed history from entries that can be redone.
@@ -57,7 +48,7 @@ open class HistoryService {
   /// Number of forward commands that have started but not yet finished.
   ///
   /// Forward commands can overlap, so this is a count rather than another
-  /// active-operation case. History operations wait until the count reaches zero.
+  /// active-operation case. History operations are rejected until the count reaches zero.
   private var forwardCommandCount = 0
 
   /// Whether an undo or redo operation is currently being performed.
@@ -114,6 +105,36 @@ open class HistoryService {
       return nil
     }
     return undoStack[undoCursor]
+  }
+
+  /// Whether an undo can be performed now: the pending entry's availability, unless the service
+  /// would refuse the request.
+  ///
+  /// It is `.running` while an undo is in progress, and `.disabled` when there is nothing to undo,
+  /// while a redo is in progress, or while forward commands are running, since `performUndo()`
+  /// rejects requests made then. A hidden entry stays hidden.
+  public var undoAvailability: CommandAvailability {
+    availability(of: nextUndo, isPerforming: isUndoing)
+  }
+
+  /// Whether a redo can be performed now: the pending entry's availability, unless the service
+  /// would refuse the request.
+  ///
+  /// It is `.running` while a redo is in progress, and `.disabled` when there is nothing to redo,
+  /// while an undo is in progress, or while forward commands are running, since `performRedo()`
+  /// rejects requests made then. A hidden entry stays hidden.
+  public var redoAvailability: CommandAvailability {
+    availability(of: nextRedo, isPerforming: isRedoing)
+  }
+
+  /// Combines an entry's availability with the service's state for one direction.
+  private func availability(of entry: HistoryEntry?, isPerforming: Bool) -> CommandAvailability {
+    guard let entry else { return .disabled }
+    let entryAvailability = entry.availability()
+    if entryAvailability.isHidden { return entryAvailability }
+    if isPerforming { return .running }
+    if isPerformingHistoryOperation || forwardCommandCount > 0 { return .disabled }
+    return entryAvailability
   }
 
   /// Records the reversal of an action as the latest step, and discards any entries that could be redone.

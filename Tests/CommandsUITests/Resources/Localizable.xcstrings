@@ -1,0 +1,30 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "test.helpful" : {
+      "comment" : "Name of a test command that has help.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helpful"
+          }
+        }
+      }
+    },
+    "test.helpful.help" : {
+      "comment" : "Help for a test command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does something helpful."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

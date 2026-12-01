@@ -12,12 +12,8 @@ struct ImportBenchView: View {
   /// The command centre.
   let centre: ExampleCentre
 
-  /// Whether the context menu's importer sheet is showing.
-  @State private var isShowingContextImporter = false
-
-  /// The command the context menu's importer performs.
-  @State private var contextCommand = ImportFilesCommand<ExampleCentre>(
-    title: "Import from Menu", confirms: true)
+  /// The command whose importer the context menu requested, while it is showing.
+  @State private var contextRequest: ImportFilesCommand<ExampleCentre>?
 
   /// The importer controls, and the names of the files last imported.
   var body: some View {
@@ -28,11 +24,10 @@ struct ImportBenchView: View {
         .padding()
         .border(.secondary)
         .contextMenu {
-          centre.importerButton(contextCommand, isShowingImportSheet: $isShowingContextImporter)
+          centre.importerButton(
+            ImportFilesCommand(title: "Import from Menu", confirms: true), request: $contextRequest)
         }
-        .modifier(
-          ImporterCommandModifier(
-            isShowing: $isShowingContextImporter, command: $contextCommand, centre: centre))
+        .modifier(ImporterCommandModifier(request: $contextRequest, centre: centre))
       List(centre.items.importedFiles, id: \.self) { name in
         Text(name)
       }

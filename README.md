@@ -16,15 +16,9 @@
 
 # Commands
 
-`Commands` is a Swift package for defining application actions independently of
-their presentation. `CommandsUI` renders those actions in SwiftUI and adapts
-them to UIKit and Mac Catalyst menus.
+`Commands` is a Swift package for defining application actions independently of their presentation. `CommandsUI` renders those actions in SwiftUI and adapts them to UIKit and Mac Catalyst menus.
 
-See the detailed [Commands](Sources/Commands/README.md) and
-[CommandsUI](Sources/CommandsUI/README.md) guides for each target. See
-[Concurrency](Extras/Documentation/Concurrency.md) for the package's actor,
-async execution, undo/redo, and cancellation design, and
-[Migrating to 3.0](Extras/Documentation/Migrating%20to%203.0.md) when upgrading from 2.x.
+See the detailed [Commands](Sources/Commands/README.md) and [CommandsUI](Sources/CommandsUI/README.md) guides for each target. See [Concurrency](Extras/Documentation/Concurrency.md) for the package's actor, async execution, undo/redo, and cancellation design, and [Migrating to 3.0](Extras/Documentation/Migrating%20to%203.0.md) when upgrading from 2.x.
 
 ## Capabilities
 
@@ -37,12 +31,8 @@ async execution, undo/redo, and cancellation design, and
 ## Targets
 
 - [Commands](Sources/Commands/README.md): core command execution, availability, undo, and redo.
-- [CommandsUI](Sources/CommandsUI/README.md): UI metadata, SwiftUI controls,
-  file importers, and UIKit/Mac Catalyst menus.
+- [CommandsUI](Sources/CommandsUI/README.md): UI metadata, SwiftUI controls, file importers, and UIKit/Mac Catalyst menus.
 
 ## Example
 
-The [example application](Extras/Example) is a bench for the SwiftUI controls: command buttons
-in a toolbar, a list, a menu and the menu bar, with availability that changes on a timer, and
-undo and redo. Its UI tests check that hidden commands are left out and that controls follow
-changing availability.
+The [example application](Extras/Example) is a bench for the SwiftUI controls: command buttons in a toolbar, a list, a menu and the menu bar, with availability that changes on a timer, and undo and redo. Its UI tests check that hidden commands are left out and that controls follow changing availability.
