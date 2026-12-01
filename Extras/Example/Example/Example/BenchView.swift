@@ -55,6 +55,7 @@ private struct BenchPageView: View {
     case .containers: ContainersBenchView(centre: centre)
     case .confirmation: ConfirmationBenchView(centre: centre)
     case .importing: ImportBenchView(centre: centre)
+    case .dynamic: DynamicBenchView(centre: centre)
     case .undoManager: UndoManagerExampleView(centre: undoManagerCentre)
     case .history: HistoryExampleView(centre: centre)
     }
@@ -75,6 +76,9 @@ enum BenchPage: String, CaseIterable, Identifiable {
   /// Importer commands in buttons and a context menu.
   case importing
 
+  /// A button that chooses its command from the gesture that activates it.
+  case dynamic
+
   /// Commands that undo through the window's `UndoManager`, beside text inputs.
   case undoManager
 
@@ -91,6 +95,7 @@ enum BenchPage: String, CaseIterable, Identifiable {
     case .containers: "Lists and Menus"
     case .confirmation: "Confirmation"
     case .importing: "Import"
+    case .dynamic: "Dynamic"
     case .undoManager: "UndoManager"
     case .history: "History"
     }

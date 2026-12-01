@@ -8,6 +8,7 @@ The example app is a bench for Commands' SwiftUI controls. Each page shows comma
 - **Lists and Menus:** a list and a menu with a hidden command between two enabled ones, beside the same containers without it.
 - **Confirmation:** a Clear Items command that asks for confirmation, as a button with its own dialog, as a menu item whose alert the window's `CommandsHost` presents, and as a button that skips confirmation. The Edit menu has Clear Items too, confirmed by the host.
 - **Import:** importer commands in a button, in a button that asks to confirm the chosen files, and in a context menu, whose importer sheet is attached to the view that owns the menu. The page lists the files last imported.
+- **Dynamic:** a `dynamicButton` whose command records the trigger that chose it: a tap or click performs the primary variant, and a long press, or a Command-click on macOS, the secondary one, which asks for confirmation. A switch disables the secondary variant. The page shows the last trigger and how many times the command has run.
 - **UndoManager:** commands that register their undo actions with the window's `UndoManager`, beside a text field and a text editor. Typing in the editor and the commands undo in the order they happened; on macOS, the text field keeps its own undo stack while it is being edited, so its typing undoes first.
 - **History:** a command that undoes through the centre's own `HistoryService`, with Undo and Redo buttons named after the command, and the history stack.
 
@@ -15,7 +16,7 @@ The Edit menu also has two enabled commands with a hidden one between them, and 
 
 ## Automated Checks
 
-`ExampleUITests` checks, on macOS, that a hidden command adds no list row, menu item, Edit menu item or toolbar button, that a toolbar button follows its command between enabled and disabled, that a toolbar button for a command that switches to hidden disappears, and that a custom toolbar label is shown. It also checks the order in which typing and commands undo on the UndoManager page; the text field's check is an expected failure. On every platform, it performs, undoes and redoes a command on the UndoManager and History pages. Run them with the Example scheme's default test plan.
+`ExampleUITests` checks, on macOS, that a hidden command adds no list row, menu item, Edit menu item or toolbar button, that a toolbar button follows its command between enabled and disabled, that a toolbar button for a command that switches to hidden disappears, and that a custom toolbar label is shown. It also checks the order in which typing and commands undo on the UndoManager page; the text field's check is an expected failure. On every platform, it performs, undoes and redoes a command on the UndoManager and History pages, and checks each way the Confirmation page asks before clearing. On iOS, it checks that a long press dragged off the dynamic button does not swallow the next tap, and that a long press does not ask to confirm a disabled secondary variant. Run them with the Example scheme's default test plan.
 
 On macOS the UI tests take over the screen, so run them on a machine or VM that nobody is using. The scheme's "Full Validation" test plan runs only the package's unit tests, and is the one `agt validate --full` uses; it does not run these UI tests.
 

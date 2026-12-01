@@ -32,6 +32,13 @@ where Wrapped.Centre == Centre {
   /// Confirms before performing, when the resolved command declares a confirmation.
   private let confirmationState = CommandConfirmationState()
 
+  /// Whether the current press has performed the secondary command, so the button's own action,
+  /// if it follows when the press ends on the button, should not also perform the primary one.
+  ///
+  /// The button's action clears it, and so does the end of a long press, after the button has
+  /// had its chance to act, so a press that ends away from the button cannot swallow the next
+  /// tap. Nothing clears it as a press begins: a gesture that acts at touch-down stops the button
+  /// receiving taps inside a list or form.
   @State private var suppressPrimaryAction = false
 
   var body: some View {
@@ -53,9 +60,13 @@ where Wrapped.Centre == Centre {
       )
   }
 
-  /// Performs the wrapped command for the supplied trigger.
+  /// Performs the wrapped command for the supplied trigger, if it is enabled.
+  ///
+  /// The button's presentation follows the primary command, so the command resolved for another
+  /// trigger is checked here, before it asks for confirmation.
   private func performWrappedCommand(_ trigger: CommandTrigger) {
     let resolved = command(trigger)
+    guard centre.availability(resolved) == .enabled else { return }
     confirmationState.request(
       resolved.confirmation(centre: centre), mode: confirmation
     ) { [centre] in
@@ -75,6 +86,12 @@ where Wrapped.Centre == Centre {
         LongPressGesture().onEnded { _ in
           suppressPrimaryAction = true
           performWrappedCommand(.secondary)
+        }
+      )
+      .simultaneousGesture(
+        // Ends when the finger lifts after a long press, wherever it lifts.
+        LongPressGesture().sequenced(before: DragGesture(minimumDistance: 0)).onEnded { _ in
+          Task { @MainActor in suppressPrimaryAction = false }
         }
       )
     #else
@@ -109,7 +126,7 @@ where Wrapped.Centre == Centre {
   #endif
 
   #if os(iOS)
-    /// Performs the primary iOS action unless it was consumed by a long press.
+    /// Performs the primary iOS action unless the press already performed the secondary one.
     private func performPrimaryAction() {
       if suppressPrimaryAction {
         suppressPrimaryAction = false

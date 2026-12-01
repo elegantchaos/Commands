@@ -77,6 +77,46 @@ final class ExampleUITests: XCTestCase {
     XCTAssertFalse(app.buttons["Cancel"].exists)
   }
 
+  #if os(iOS)
+    /// A long press that ends away from the dynamic button performs the secondary command once,
+    /// and the next tap still performs the primary one.
+    @MainActor
+    func testDynamicLongPressDraggedOffKeepsTheNextTap() throws {
+      showPage("dynamic")
+      let button = app.buttons["Record Trigger"]
+      XCTAssertTrue(button.waitForExistence(timeout: 5))
+
+      button.press(forDuration: 1.0, thenDragTo: app.staticTexts["Secondary enabled"])
+      pressWhenShown(app.buttons["Record"])
+      XCTAssertTrue(waitForLastTrigger("secondary"))
+
+      press(button)
+      XCTAssertTrue(waitForLastTrigger("primary"))
+    }
+
+    /// A long press does not ask to confirm a secondary command that is disabled.
+    @MainActor
+    func testDynamicLongPressSkipsDisabledSecondary() throws {
+      showPage("dynamic")
+      let button = app.buttons["Record Trigger"]
+      XCTAssertTrue(button.waitForExistence(timeout: 5))
+      app.switches["Secondary enabled"].switches.firstMatch.tap()
+
+      button.press(forDuration: 1.0)
+      XCTAssertFalse(app.buttons["Record"].waitForExistence(timeout: 2))
+      XCTAssertTrue(waitForLastTrigger("none"))
+    }
+
+    /// Waits for the Dynamic page to show the supplied trigger as the last one performed.
+    @MainActor
+    private func waitForLastTrigger(_ trigger: String) -> Bool {
+      let shown = NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", trigger, trigger)
+      let row = element("bench.dynamic.last")
+      return XCTWaiter.wait(for: [expectation(for: shown, evaluatedWith: row)], timeout: 2)
+        == .completed
+    }
+  #endif
+
   #if os(macOS)
     /// The Edit menu's Clear Items is confirmed by the focused window's host.
     @MainActor
