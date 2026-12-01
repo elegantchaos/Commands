@@ -24,8 +24,8 @@ where C.Centre == Centre {
   /// Where the button presents the command's confirmation, or nil to use the environment's.
   let confirmation: CommandConfirmationMode?
 
-  /// Custom label content, or nil for the command's standard label.
-  let content: ((C) -> Content)?
+  /// Custom label content, built once from the command, or nil for the command's standard label.
+  let content: Content?
 
   /// Whether the command is hidden, for the toolbar content holding the button.
   var isHidden: Bool { centre.availability(command) == .hidden }

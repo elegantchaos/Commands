@@ -25,7 +25,7 @@ extension CommandCentre {
   /// Returns a button for the given command with custom content, or nothing when it is hidden.
   @ViewBuilder public func button<C: CommandWithUI, Content: View>(
     _ command: C, role: ButtonRole? = nil, confirmation: CommandConfirmationMode? = nil,
-    content: @escaping () -> Content
+    content: () -> Content
   ) -> some View where C.Centre == Self {
     CommandButton(command: command, centre: self, role: role, confirmation: confirmation) { _ in
       content()
@@ -35,7 +35,7 @@ extension CommandCentre {
   /// Returns a button that passes the command into the content builder, or nothing when it is hidden.
   @ViewBuilder public func button<C: CommandWithUI, Content: View>(
     _ command: C, role: ButtonRole? = nil, confirmation: CommandConfirmationMode? = nil,
-    content: @escaping (C) -> Content
+    content: (C) -> Content
   ) -> some View where C.Centre == Self {
     CommandButton(
       command: command, centre: self, role: role, confirmation: confirmation,
@@ -89,7 +89,7 @@ extension CommandCentre {
   /// `toolbarItem(_:placement:confirmation:)` describes.
   public func toolbarItem<C: CommandWithUI, Content: View>(
     _ command: C, placement: ToolbarItemPlacement = .automatic,
-    confirmation: CommandConfirmationMode? = nil, @ViewBuilder content: @escaping () -> Content
+    confirmation: CommandConfirmationMode? = nil, @ViewBuilder content: () -> Content
   ) -> CommandToolbarItem<C, Self, Content> where C.Centre == Self {
     CommandToolbarItem(
       command: command, centre: self, placement: placement, confirmation: confirmation
@@ -110,7 +110,7 @@ extension CommandCentre {
   /// `toolbarItemGroup(_:placement:confirmation:)` describes.
   public func toolbarItemGroup<C: CommandWithUI, Content: View>(
     _ command: C, placement: ToolbarItemPlacement = .automatic,
-    confirmation: CommandConfirmationMode? = nil, @ViewBuilder content: @escaping () -> Content
+    confirmation: CommandConfirmationMode? = nil, @ViewBuilder content: () -> Content
   ) -> CommandToolbarItemGroup<C, Self, Content> where C.Centre == Self {
     CommandToolbarItemGroup(
       command: command, centre: self, placement: placement, confirmation: confirmation

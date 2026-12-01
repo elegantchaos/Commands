@@ -22,8 +22,8 @@ where C.Centre == Centre {
   /// Where the button presents the command's confirmation, or nil to use the environment's.
   public let confirmation: CommandConfirmationMode?
 
-  /// Optional custom content for the button label.
-  private let content: ((C) -> Content)?
+  /// Custom label content, built once from the command, or nil for the command's standard label.
+  private let content: Content?
 
   /// Confirms before performing, when the command declares a confirmation.
   private let confirmationState = CommandConfirmationState()
@@ -34,11 +34,11 @@ where C.Centre == Centre {
     centre: Centre,
     role: ButtonRole? = nil,
     confirmation: CommandConfirmationMode? = nil,
-    @ViewBuilder content: @escaping (C) -> Content
+    @ViewBuilder content: (C) -> Content
   ) {
     self.init(
       command: command, centre: centre, role: role, confirmation: confirmation,
-      optionalContent: content)
+      optionalContent: content(command))
   }
 
   /// Renders the command button, or no view when the command is hidden.
@@ -67,7 +67,7 @@ where C.Centre == Centre {
   /// Visible button label.
   @ViewBuilder private var label: some View {
     if let content {
-      content(command)
+      content
     } else {
       CommandLabel(command: command, centre: centre)
     }
@@ -79,7 +79,7 @@ extension CommandButton {
   /// standard label, for controls that pass a caller's optional label through.
   init(
     command: C, centre: Centre, role: ButtonRole? = nil,
-    confirmation: CommandConfirmationMode? = nil, optionalContent: ((C) -> Content)?
+    confirmation: CommandConfirmationMode? = nil, optionalContent: Content?
   ) {
     self.command = command
     self.centre = centre

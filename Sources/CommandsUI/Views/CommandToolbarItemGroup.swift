@@ -21,11 +21,11 @@ where C.Centre == Centre {
   /// Creates a group for a command, with a custom label.
   public init(
     command: C, centre: Centre, placement: ToolbarItemPlacement = .automatic,
-    confirmation: CommandConfirmationMode? = nil, @ViewBuilder content: @escaping (C) -> Content
+    confirmation: CommandConfirmationMode? = nil, @ViewBuilder content: (C) -> Content
   ) {
     self.placement = placement
     button = CommandToolbarButton(
-      command: command, centre: centre, confirmation: confirmation, content: content)
+      command: command, centre: centre, confirmation: confirmation, content: content(command))
   }
 
   /// The group holding the button, hidden on macOS with its command.
