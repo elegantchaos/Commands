@@ -53,14 +53,11 @@ public struct HistoryRedoButton: View {
   @ViewBuilder private func label(presentation: HistoryEntryPresentation?) -> some View {
     if let presentation {
       Label(
-        String.localizedStringWithFormat(
-          String(localized: "action.redo", bundle: #bundle),
-          presentation.name
-        ),
+        String(localized: .actionRedo(action: presentation.name)),
         icon: presentation.icon
       )
     } else {
-      Text("action.redo.simple", bundle: #bundle)
+      Text(.actionRedoSimple)
     }
   }
 

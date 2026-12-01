@@ -99,9 +99,9 @@ extension CommandWithUI {
   public func defaultConfirmation(centre: Centre) -> CommandConfirmation {
     CommandConfirmation(
       title: name(centre: centre),
-      cancel: String(localized: "confirmation.default.cancel", bundle: .module),
-      message: String(localized: "confirmation.default.message", bundle: .module),
-      confirm: String(localized: "confirmation.default.confirm", bundle: .module)
+      cancel: String(localized: .confirmationDefaultCancel),
+      message: String(localized: .confirmationDefaultMessage),
+      confirm: String(localized: .confirmationDefaultConfirm)
     )
   }
 

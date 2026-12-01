@@ -53,14 +53,11 @@ public struct HistoryUndoButton: View {
   @ViewBuilder private func label(presentation: HistoryEntryPresentation?) -> some View {
     if let presentation {
       Label(
-        String.localizedStringWithFormat(
-          String(localized: "action.undo", bundle: #bundle),
-          presentation.name
-        ),
+        String(localized: .actionUndo(action: presentation.name)),
         icon: presentation.icon
       )
     } else {
-      Text("action.undo.simple", bundle: #bundle)
+      Text(.actionUndoSimple)
     }
   }
 
