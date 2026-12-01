@@ -29,4 +29,10 @@ public enum CommandAvailability: Equatable, Sendable {
   /// This could mean that it is running in the background,
   /// or that it was invoked in a way that did not involve user interaction.
   case runningSilently
+
+  /// Whether controls should leave the command out: true when it is hidden, including while it
+  /// runs silently.
+  public var isHidden: Bool {
+    self == .hidden || self == .runningSilently
+  }
 }

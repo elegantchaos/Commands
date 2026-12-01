@@ -131,7 +131,7 @@ open class HistoryService {
   private func availability(of entry: HistoryEntry?, isPerforming: Bool) -> CommandAvailability {
     guard let entry else { return .disabled }
     let entryAvailability = entry.availability()
-    if entryAvailability == .hidden { return .hidden }
+    if entryAvailability.isHidden { return entryAvailability }
     if isPerforming { return .running }
     if isPerformingHistoryOperation || forwardCommandCount > 0 { return .disabled }
     return entryAvailability

@@ -179,9 +179,9 @@
       switch centre.availability(command) {
       case .enabled:
         []
-      case .disabled, .running, .runningSilently:
+      case .disabled, .running:
         .disabled
-      case .hidden:
+      case .hidden, .runningSilently:
         .hidden
       }
     }

@@ -28,7 +28,7 @@ where C.Centre == Centre {
   let content: Content?
 
   /// Whether the command is hidden, for the toolbar content holding the button.
-  var isHidden: Bool { centre.availability(command) == .hidden }
+  var isHidden: Bool { centre.availability(command).isHidden }
 
   /// The button inside a stack that adds no spacing.
   var body: some View {

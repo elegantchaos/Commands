@@ -16,4 +16,13 @@ struct CommandModelsTests {
     #expect(CommandTrigger.secondary.rawValue == "secondary")
     #expect(CommandTrigger.tertiary.rawValue == "tertiary")
   }
+
+  /// Verifies that a command running silently is hidden, as a hidden command is.
+  @Test func hiddenAndSilentlyRunningCommandsAreHidden() {
+    #expect(CommandAvailability.hidden.isHidden)
+    #expect(CommandAvailability.runningSilently.isHidden)
+    #expect(CommandAvailability.enabled.isHidden == false)
+    #expect(CommandAvailability.disabled.isHidden == false)
+    #expect(CommandAvailability.running.isHidden == false)
+  }
 }
