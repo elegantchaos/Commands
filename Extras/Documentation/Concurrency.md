@@ -33,8 +33,8 @@ best fits that operation's domain.
 ## Undo and redo
 
 `HistoryService` is main-actor isolated and serializes history operations. A
-`CommandCentreWithHistory` tracks active forward commands and does not start undo
-or redo until they finish. While undo or redo awaits an entry's command, it
+`CommandCentreWithHistory` tracks active forward commands and rejects undo or
+redo requests made before they finish, reporting both directions as disabled. While undo or redo awaits an entry's command, it
 disables and rejects new forward commands. This prevents main-actor reentrancy
 from changing the history cursor during a suspended history operation. The
 matching undo or redo command runs with the `CommandExecutionContext` supplied
@@ -53,8 +53,8 @@ without the other. A history entry uses the supplied context only for its
 invocation and does not retain it.
 
 Forward commands can overlap, so a history service tracks them with a count rather
-than treating them as another history-operation mode. Undo and redo wait until
-that count reaches zero; while either history operation is suspended, new
+than treating them as another history-operation mode. Undo and redo are rejected
+until that count reaches zero; while either history operation is suspended, new
 forward commands are disabled and rejected, and so are direct registrations
 through `recordUndo(_:of:centre:)`. This protects the history cursor from
 main-actor reentrancy.

@@ -9,8 +9,9 @@ import SwiftUI
 
 /// A button that performs the next reversal held by a history service.
 ///
-/// The button remains visible but disabled when there is no reversal. It is
-/// hidden only when the pending reversal reports `.hidden` availability.
+/// The button follows the service's `undoAvailability`: it remains visible but disabled when
+/// there is no reversal or the service would refuse one, and is hidden only when the pending reversal
+/// reports `.hidden` availability.
 @MainActor
 public struct HistoryUndoButton: View {
   /// History service that owns the pending reversal.
@@ -36,7 +37,7 @@ public struct HistoryUndoButton: View {
   /// Renders the pending reversal unless it is hidden.
   public var body: some View {
     let entry = historyService.nextUndo
-    let availability = entry?.availability() ?? .disabled
+    let availability = historyService.undoAvailability
     let presentation = showsCommandPresentation ? entry?.presentation : nil
 
     Button(role: role, action: performUndo) {
@@ -44,8 +45,7 @@ public struct HistoryUndoButton: View {
     }
     .commandPresentation(
       availability: availability,
-      help: presentation?.help,
-      isPerforming: historyService.isUndoing
+      help: presentation?.help
     )
   }
 
