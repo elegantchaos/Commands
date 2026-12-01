@@ -6,36 +6,39 @@
 import Commands
 import SwiftUI
 
-/// Button wrapper that sets a binding to true when pressed.
-/// Intended for use with `ImporterCommandModifier` for situations where
-/// you need to place an ImporterCommand inside a contextual menu.
+/// Button that requests an importer for its command, for a context menu.
+///
+/// Pressing it puts the command in `request`; an `ImporterCommandModifier` with the same binding,
+/// attached to the view that owns the menu, shows the importer and performs the command.
+@available(watchOS, unavailable)
+@available(tvOS, unavailable)
 public struct ImporterCommandShowButton<C: ImporterCommand, Centre: CommandCentre>: View
 where C.Centre == Centre {
-  /// Command whose importer sheet should be shown.
+  /// Command whose importer the button requests.
   let command: C
 
   /// Command centre used to resolve command metadata.
   let centre: Centre
 
-  /// Presentation state for the importer sheet.
-  @Binding var isShowingImportSheet: Bool
+  /// The importer request the button sets.
+  @Binding var request: C?
 
-  /// Creates a button that flips the importer presentation state.
-  public init(command: C, centre: Centre, isShowingImportSheet: Binding<Bool>) {
+  /// Creates a button that requests an importer for `command`.
+  public init(command: C, centre: Centre, request: Binding<C?>) {
     self.command = command
     self.centre = centre
-    self._isShowingImportSheet = isShowingImportSheet
+    self._request = request
   }
 
-  /// Renders the button that triggers importer-sheet presentation.
+  /// Renders the button that requests the importer.
   public var body: some View {
     let availability = centre.availability(command)
-    Button(action: { isShowingImportSheet = true }) {
+    Button(action: { request = command }) {
       CommandLabel(command: command, centre: centre)
     }
     .commandPresentation(
       availability: availability,
-      help: nil,
+      help: command.help(centre: centre),
       shortcut: nil
     )
   }

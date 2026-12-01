@@ -29,8 +29,7 @@ as availability changes, and on macOS a hidden command leaves no slot. Each has 
 for a custom label, like `button(_:content:)`. On iOS a hidden command
 leaves an empty toolbar item.
 
-`importer(_:)` and `importerButton(_:isShowingImportSheet:)` support file-import
-commands. `historyUndoButton()` and `historyRedoButton()` remain visible but disabled when no
+`importer(_:role:)` shows a file importer and performs its command with the user's choice. In a context menu, where an importer cannot be attached, put `importerButton(_:request:)` in the menu and attach `ImporterCommandModifier(request:centre:)`, with the same binding, to the view that owns it; the importer performs the command of the item the user chose. The importer controls are unavailable on watchOS and tvOS, which have no file importer. `historyUndoButton()` and `historyRedoButton()` remain visible but disabled when no
 operation is available. Set `showsCommandPresentation: true` to label them with
 the localized name and icon of the command that made the pending step, such as "Undo
 Increment", when it adopts `CommandWithUI`.
