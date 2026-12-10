@@ -20,6 +20,7 @@ let package = Package(
   ],
 
   dependencies: [
+    .package(url: "https://github.com/elegantchaos/ChaosTesting.git", from: "2.0.0"),
     .package(url: "https://github.com/elegantchaos/Icons.git", from: "1.0.3"),
     .package(url: "https://github.com/elegantchaos/Logger", from: "3.0.0"),
   ],
@@ -52,7 +53,8 @@ let package = Package(
     .testTarget(
       name: "CommandsTests",
       dependencies: [
-        "Commands"
+        "Commands",
+        .product(name: "ChaosTesting", package: "ChaosTesting"),
       ]
     ),
 
