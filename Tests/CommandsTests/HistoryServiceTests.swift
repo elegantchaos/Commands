@@ -3,6 +3,7 @@
 //  Copyright © 2026 Elegant Chaos Limited. All rights reserved.
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
+import ChaosTesting
 import Commands
 import Testing
 
@@ -144,47 +145,6 @@ private struct FailingUndoCommand: CommandWithHistory {
   }
 }
 
-/// Coordinates a suspended undo operation without relying on timing.
-@MainActor
-private final class UndoGate {
-  /// Whether the suspended command has started.
-  private var hasStarted = false
-
-  /// Continuation resumed when the command starts.
-  private var startContinuation: CheckedContinuation<Void, Never>?
-
-  /// Continuation resumed to let the command finish.
-  private var releaseContinuation: CheckedContinuation<Void, Never>?
-
-  /// Waits until the test releases the suspended command.
-  func wait() async {
-    hasStarted = true
-    startContinuation?.resume()
-    startContinuation = nil
-
-    await withCheckedContinuation { continuation in
-      releaseContinuation = continuation
-    }
-  }
-
-  /// Suspends until the command has begun executing.
-  func waitUntilStarted() async {
-    guard hasStarted == false else {
-      return
-    }
-
-    await withCheckedContinuation { continuation in
-      startContinuation = continuation
-    }
-  }
-
-  /// Lets the suspended command finish.
-  func release() {
-    releaseContinuation?.resume()
-    releaseContinuation = nil
-  }
-}
-
 /// Command that suspends until a test explicitly releases it.
 @MainActor
 private struct SuspendedUndoCommand: CommandWithHistory {
@@ -192,11 +152,11 @@ private struct SuspendedUndoCommand: CommandWithHistory {
   let id = "suspended"
 
   /// Test-controlled suspension point.
-  let gate: UndoGate
+  let gate: TestGate
 
   /// Waits for the test to release the command.
   func perform(centre: HistoryTestCentre) async throws {
-    await gate.wait()
+    await gate.pass()
   }
 
   /// Has no reversal, so the entry leaves the history once performed.
@@ -212,11 +172,11 @@ private struct SuspendedForwardCommand: Command {
   let id = "suspended.forward"
 
   /// Test-controlled suspension point.
-  let gate: UndoGate
+  let gate: TestGate
 
   /// Waits for the test to release the command.
   func perform(centre: HistoryTestCentre) async throws {
-    await gate.wait()
+    await gate.pass()
   }
 }
 
@@ -354,13 +314,13 @@ struct HistoryServiceTests {
   /// Verifies that redo cannot start while an undo operation is suspended.
   @Test func concurrentHistoryOperationIsRejected() async throws {
     let centre = HistoryTestCentre()
-    let gate = UndoGate()
+    let gate = TestGate()
     try centre.historyService.recordUndo(SuspendedUndoCommand(gate: gate), centre: centre)
 
     let firstUndo = Task {
       try await centre.historyService.performUndo()
     }
-    await gate.waitUntilStarted()
+    await gate.arrivals()
 
     await #expect(throws: HistoryServiceError.historyOperationInProgress) {
       try await centre.historyService.performRedo()
@@ -377,7 +337,7 @@ struct HistoryServiceTests {
     }
     #expect(centre.historyService.stackDescription == "suspended")
 
-    gate.release()
+    gate.open()
     try await firstUndo.value
     #expect(centre.historyService.isUndoing == false)
     #expect(centre.historyService.hasUndo == false)
@@ -388,20 +348,20 @@ struct HistoryServiceTests {
   /// position of the entry it will replace.
   @Test func recordingDuringUndoIsRefused() async throws {
     let centre = HistoryTestCentre()
-    let gate = UndoGate()
+    let gate = TestGate()
     try centre.historyService.recordUndo(SuspendedUndoCommand(gate: gate), centre: centre)
 
     let undo = Task {
       try await centre.historyService.performUndo()
     }
-    await gate.waitUntilStarted()
+    await gate.arrivals()
 
     #expect(throws: HistoryServiceError.historyOperationInProgress) {
       try centre.historyService.recordUndo(UndoCommand(id: "undo.late"), centre: centre)
     }
     #expect(centre.historyService.stackDescription == "suspended")
 
-    gate.release()
+    gate.open()
     try await undo.value
     #expect(centre.historyService.hasUndo == false)
     #expect(centre.historyService.hasRedo == false)
@@ -437,13 +397,13 @@ struct HistoryServiceTests {
   /// Verifies that history operations are rejected, and reported unavailable, while a forward command runs.
   @Test func historyOperationIsRejectedWhileForwardCommandIsRunning() async throws {
     let centre = HistoryTestCentre()
-    let gate = UndoGate()
+    let gate = TestGate()
     try centre.historyService.recordUndo(UndoCommand(id: "undo.pending"), centre: centre)
 
     let forwardCommand = Task {
       try await centre.perform(SuspendedForwardCommand(gate: gate))
     }
-    await gate.waitUntilStarted()
+    await gate.arrivals()
 
     await #expect(throws: HistoryServiceError.forwardCommandInProgress) {
       try await centre.historyService.performUndo()
@@ -451,7 +411,7 @@ struct HistoryServiceTests {
     #expect(centre.historyService.hasUndo)
     #expect(centre.historyService.undoAvailability == .disabled)
 
-    gate.release()
+    gate.open()
     try await forwardCommand.value
     #expect(centre.historyService.undoAvailability == .enabled)
 
@@ -482,14 +442,14 @@ struct HistoryServiceTests {
   /// Verifies that one history service cannot use another service's active context.
   @Test func executionContextIsRestrictedToItsOwningService() async throws {
     let activeCentre = HistoryTestCentre()
-    let activeGate = UndoGate()
+    let activeGate = TestGate()
     try activeCentre.historyService.recordUndo(
       SuspendedUndoCommand(gate: activeGate), centre: activeCentre)
 
     let activeUndo = Task {
       try await activeCentre.historyService.performUndo()
     }
-    await activeGate.waitUntilStarted()
+    await activeGate.arrivals()
 
     let otherCentre = HistoryTestCentre()
     try otherCentre.historyService.recordUndo(
@@ -500,7 +460,7 @@ struct HistoryServiceTests {
     }
     #expect(activeCentre.performedCommandIDs.isEmpty)
 
-    activeGate.release()
+    activeGate.open()
     try await activeUndo.value
   }
 }
