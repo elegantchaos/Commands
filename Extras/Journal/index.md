@@ -1,5 +1,6 @@
 # Development Journal
 
+- [2026-12-25 — App Intents that perform commands](2026-12-25-command-intents.md)
 - [2026-12-25 — Give hidden toolbar items a size](2026-12-25-hidden-toolbar-item-size.md)
 - [2026-12-10 — Shared Test Gate](2026-12-10-shared-test-gate.md)
 - [2026-12-01 — Use Xcode 27.2 for Simulator CI](2026-12-01-ci-xcode-27-2.md)

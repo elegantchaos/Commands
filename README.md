@@ -16,7 +16,7 @@
 
 # Commands
 
-`Commands` is a Swift package for defining application actions independently of their presentation. `CommandsUI` renders those actions in SwiftUI and adapts them to UIKit and Mac Catalyst menus.
+`Commands` is a Swift package for defining application actions independently of their presentation. `CommandsUI` renders those actions in SwiftUI and adapts them to UIKit and Mac Catalyst menus. `CommandsIntents` offers them to Shortcuts, Siri and widgets as App Intents.
 
 See the detailed [Commands](Sources/Commands/README.md) and [CommandsUI](Sources/CommandsUI/README.md) guides for each target. See [Concurrency](Extras/Documentation/Concurrency.md) for the package's actor, async execution, undo/redo, and cancellation design, and [Migrating to 3.0](Extras/Documentation/Migrating%20to%203.0.md) when upgrading from 2.x.
 
@@ -32,6 +32,7 @@ See the detailed [Commands](Sources/Commands/README.md) and [CommandsUI](Sources
 
 - [Commands](Sources/Commands/README.md): core command execution, availability, undo, and redo.
 - [CommandsUI](Sources/CommandsUI/README.md): UI metadata, SwiftUI controls, file importers, and UIKit/Mac Catalyst menus.
+- [CommandsIntents](Sources/CommandsIntents/CommandIntent.swift): `CommandIntent`, an App Intent that performs a command.
 
 ## Example
 

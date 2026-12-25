@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "error.command-unavailable" : {
+      "comment" : "Shown by Shortcuts or Siri when an action cannot be performed at the moment, for example because there is nothing to act on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This isn’t available at the moment."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

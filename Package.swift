@@ -17,6 +17,10 @@ let package = Package(
       name: "CommandsUI",
       targets: ["CommandsUI"]
     ),
+    .library(
+      name: "CommandsIntents",
+      targets: ["CommandsIntents"]
+    ),
   ],
 
   dependencies: [
@@ -48,6 +52,24 @@ let package = Package(
       resources: [
         .process("Resources")
       ],
+    ),
+
+    .target(
+      name: "CommandsIntents",
+      dependencies: [
+        "Commands"
+      ],
+      resources: [
+        .process("Resources")
+      ]
+    ),
+
+    .testTarget(
+      name: "CommandsIntentsTests",
+      dependencies: [
+        "Commands",
+        "CommandsIntents",
+      ]
     ),
 
     .testTarget(
