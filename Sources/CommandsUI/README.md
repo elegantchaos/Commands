@@ -6,7 +6,7 @@ For an overview of the package, see the [root README](../../README.md).
 
 ## UI metadata
 
-`CommandWithUI` adds localized names, icons, help, keyboard shortcuts, and optional confirmation. Its default name and help use the command identifier as the localization key; override them when presentation depends on the centre.
+`CommandWithUI` adds localized names, icons, help and keyboard shortcuts. Its default name and help use the command identifier as the localization key; override them when presentation depends on the centre.
 
 ## SwiftUI controls
 

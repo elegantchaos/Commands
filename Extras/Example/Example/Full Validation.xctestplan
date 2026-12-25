@@ -18,6 +18,13 @@
     {
       "target" : {
         "containerPath" : "container:..\/..\/..",
+        "identifier" : "CommandsIntentsTests",
+        "name" : "CommandsIntentsTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:..\/..\/..",
         "identifier" : "CommandsUITests",
         "name" : "CommandsUITests"
       }

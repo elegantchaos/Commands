@@ -32,6 +32,10 @@ struct SignOutCommand<C: SessionCommands>: Command {
 
 Call `try await centre.perform(command)` when the caller needs the result or error. `performWithoutWaiting(_:)` starts an unstructured task and reports any error to the centre through `recordFailedCommand(_:error:)`. The default implementation logs it; a centre with a user-facing error surface, such as a status bar, overrides it to show the error there.
 
+## Confirmation
+
+A command that needs the user's agreement returns a `CommandConfirmation` from `confirmation(centre:)`. The controls and menus in `CommandsUI` and the intents in `CommandsIntents` ask for it before performing the command. A centre does not ask, so code that calls `perform(_:)` directly has already decided to go ahead.
+
 ## Undo support
 
 Commands supports two ways to undo and redo commands. Both are opt-in: a command adopts an extra protocol to become undoable, and a command that changes nothing reversible adopts only `Command`. In both, the inverse of a command is another command.

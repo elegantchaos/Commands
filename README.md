@@ -18,13 +18,14 @@
 
 `Commands` is a Swift package for defining application actions independently of their presentation. `CommandsUI` renders those actions in SwiftUI and adapts them to UIKit and Mac Catalyst menus. `CommandsIntents` offers them to Shortcuts, Siri and widgets as App Intents.
 
-See the detailed [Commands](Sources/Commands/README.md) and [CommandsUI](Sources/CommandsUI/README.md) guides for each target. See [Concurrency](Extras/Documentation/Concurrency.md) for the package's actor, async execution, undo/redo, and cancellation design, and [Migrating to 3.0](Extras/Documentation/Migrating%20to%203.0.md) when upgrading from 2.x.
+See the detailed [Commands](Sources/Commands/README.md), [CommandsUI](Sources/CommandsUI/README.md) and [CommandsIntents](Sources/CommandsIntents/README.md) guides for each target. See [Concurrency](Extras/Documentation/Concurrency.md) for the package's actor, async execution, undo/redo, and cancellation design, and [Migrating to 3.0](Extras/Documentation/Migrating%20to%203.0.md) when upgrading from 2.x.
 
 ## Capabilities
 
 - Centre-aware command availability and lifecycle tracking
 - Optional undo and redo, through Foundation's `UndoManager` or a lightweight history service
-- UI metadata: localized name and help, icons, shortcuts, and confirmation
+- Confirmation, declared once by a command and asked for by controls, menus and App Intents
+- UI metadata: localized name and help, icons, and shortcuts
 - SwiftUI buttons, toolbar items, dynamic-trigger buttons, and file importers
 - UIKit and Mac Catalyst `UICommand` and `UIMenu` adaptation
 
@@ -32,7 +33,7 @@ See the detailed [Commands](Sources/Commands/README.md) and [CommandsUI](Sources
 
 - [Commands](Sources/Commands/README.md): core command execution, availability, undo, and redo.
 - [CommandsUI](Sources/CommandsUI/README.md): UI metadata, SwiftUI controls, file importers, and UIKit/Mac Catalyst menus.
-- [CommandsIntents](Sources/CommandsIntents/CommandIntent.swift): `CommandIntent`, an App Intent that performs a command.
+- [CommandsIntents](Sources/CommandsIntents/README.md): `CommandIntent`, an App Intent that performs a command.
 
 ## Example
 

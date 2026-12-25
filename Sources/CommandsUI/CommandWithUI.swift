@@ -66,9 +66,6 @@ public protocol CommandWithUI: Command {
   /// Can be shown in a tooltip or help menu.
   func help(centre: Centre) -> String?
 
-  /// An optional confirmation dialog to show before performing the command.
-  func confirmation(centre: Centre) -> CommandConfirmation?
-
   /// The bundle to use for localization and other resources.
   var bundle: Bundle { get }
 
@@ -83,9 +80,6 @@ extension CommandWithUI {
   public func name(centre: Centre) -> String {
     String(localized: String.LocalizationValue(id), bundle: bundle)
   }
-
-  /// By default, no confirmation is required.
-  public func confirmation(centre: Centre) -> CommandConfirmation? { nil }
 
   /// A stock confirmation, titled with the command's name, for commands that want a simple one.
   ///

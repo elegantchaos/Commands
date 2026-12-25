@@ -59,6 +59,9 @@ let package = Package(
       dependencies: [
         "Commands"
       ],
+      exclude: [
+        "README.md"
+      ],
       resources: [
         .process("Resources")
       ]
