@@ -31,10 +31,14 @@ where C.Centre == Centre {
   var isHidden: Bool { centre.availability(command).isHidden }
 
   /// The button inside a stack that adds no spacing.
+  ///
+  /// AppKit measures a toolbar item even while it is hidden, and warns when its view has no size.
+  /// The stack is empty while the command is hidden, so it takes a minimum size then.
   var body: some View {
     VStack(spacing: 0) {
       CommandButton(
         command: command, centre: centre, confirmation: confirmation, optionalContent: content)
     }
+    .frame(minWidth: isHidden ? 1 : nil, minHeight: isHidden ? 1 : nil)
   }
 }
