@@ -1,6 +1,6 @@
 # Development Journal
 
-- [2026-12-25 — Give hidden toolbar items a size](2026-12-25-hidden-toolbar-item-size.md)
+- [2026-12-25 — Give Hidden Toolbar Items a Size](2026-12-25-hidden-toolbar-item-size.md)
 - [2026-12-10 — Shared Test Gate](2026-12-10-shared-test-gate.md)
 - [2026-12-01 — Use Xcode 27.2 for Simulator CI](2026-12-01-ci-xcode-27-2.md)
 - [2026-12-01 — Review fixes for controls, History, importers and dynamic buttons](2026-12-01-review-controls.md) — Findings 8, 9, 10, 14, 15 and the reassessment's third.

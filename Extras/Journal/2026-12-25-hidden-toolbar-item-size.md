@@ -1,4 +1,4 @@
-# 2026-12-25 — Give hidden toolbar items a size
+# Give Hidden Toolbar Items a Size
 
 A macOS application whose toolbar holds a hidden command logged this at every launch:
 
