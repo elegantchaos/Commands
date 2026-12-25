@@ -8,7 +8,7 @@ import Commands
 /// Resets the centre's count and returns what it was, after asking.
 ///
 /// It is available only when there is something to clear.
-struct ClearCommand: Command {
+struct ClearCommand: CommandWithConfirmation {
   /// The command's identity.
   let id = "clear"
 

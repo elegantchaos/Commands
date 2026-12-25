@@ -34,7 +34,7 @@ Call `try await centre.perform(command)` when the caller needs the result or err
 
 ## Confirmation
 
-A command that needs the user's agreement returns a `CommandConfirmation` from `confirmation(centre:)`. The controls and menus in `CommandsUI` and the intents in `CommandsIntents` ask for it before performing the command. A centre does not ask, so code that calls `perform(_:)` directly has already decided to go ahead.
+A command that needs the user's agreement adopts `CommandWithConfirmation` and returns a `CommandConfirmation` from `confirmation(centre:)`. `CommandWithUI` includes that protocol, so a command with an interface can declare its confirmation there. Declare it beside the command itself when an App Intent in an extension also performs it, because the extension does not contain the interface. The controls and menus in `CommandsUI` and the intents in `CommandsIntents` ask for it before performing the command. A centre does not ask, so code that calls `perform(_:)` directly has already decided to go ahead.
 
 ## Undo support
 

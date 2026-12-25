@@ -54,8 +54,10 @@ import SwiftUI
 #endif
 
 /// A command that can be surfaced by a UI.
+///
+/// Its confirmation, if it returns one, is shown as a dialog before the command is performed.
 @MainActor
-public protocol CommandWithUI: Command {
+public protocol CommandWithUI: CommandWithConfirmation {
   /// The user-visible name of the command.
   func name(centre: Centre) -> String
 
@@ -80,6 +82,9 @@ extension CommandWithUI {
   public func name(centre: Centre) -> String {
     String(localized: String.LocalizationValue(id), bundle: bundle)
   }
+
+  /// By default, no confirmation is required.
+  public func confirmation(centre: Centre) -> CommandConfirmation? { nil }
 
   /// A stock confirmation, titled with the command's name, for commands that want a simple one.
   ///

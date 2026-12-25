@@ -6,7 +6,7 @@
 import Commands
 
 /// Resets the centre's count after asking, as `ClearCommand` does, but returns nothing.
-struct ClearQuietlyCommand: Command {
+struct ClearQuietlyCommand: CommandWithConfirmation {
   /// The command's identity.
   let id = "clear.quietly"
 

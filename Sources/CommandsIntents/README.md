@@ -28,6 +28,8 @@ An unavailable command throws `CommandError.commandUnavailable`, which Shortcuts
 
 ## Confirmation
 
-When the command returns a `CommandConfirmation`, `performCommand()` asks the user before performing it, with the confirmation's own wording. The command does not run if they decline. Its availability is checked before asking and again after the answer.
+When the command is a `CommandWithConfirmation` and returns a confirmation, `performCommand()` asks the user before performing it, with the confirmation's own wording. The command does not run if they decline. Its availability is checked before asking and again after the answer.
+
+The intent finds the confirmation when it runs. A command that declares it only with its `CommandWithUI` conformance is not confirmed in a process without that code, such as an extension, so adopt `CommandWithConfirmation` beside the command itself.
 
 The question goes through `requestConfirmation`. Implement `confirm(_:)` to ask some other way, returning only if the user agrees and throwing otherwise.

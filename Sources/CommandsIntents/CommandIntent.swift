@@ -24,8 +24,8 @@ import Commands
 /// An intent whose command returns nothing needs no more than that. When the command has output,
 /// implement `perform()` and return what `performCommand()` gives you as the intent's result.
 ///
-/// A command that declares a confirmation is performed only once the user has agreed to it, as
-/// with a command button. Implement `confirm(_:)` to ask some other way.
+/// A `CommandWithConfirmation` is performed only once the user has agreed to it, as with a command
+/// button. Implement `confirm(_:)` to ask some other way.
 public protocol CommandIntent: AppIntent {
   /// The type of command the intent performs.
   associatedtype PerformedCommand: Command
@@ -62,7 +62,8 @@ extension CommandIntent {
   @MainActor public func performCommand() async throws -> PerformedCommand.Output {
     let centre = try await commandCentre()
     let command = try await command()
-    if let confirmation = command.confirmation(centre: centre) {
+    let confirming = command as? any CommandWithConfirmation<PerformedCommand.Centre>
+    if let confirmation = confirming?.confirmation(centre: centre) {
       guard centre.availability(command) == .enabled else { throw CommandError.commandUnavailable }
       try await confirm(confirmation)
     }
