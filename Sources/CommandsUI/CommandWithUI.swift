@@ -54,8 +54,10 @@ import SwiftUI
 #endif
 
 /// A command that can be surfaced by a UI.
+///
+/// Its confirmation, if it returns one, is shown as a dialog before the command is performed.
 @MainActor
-public protocol CommandWithUI: Command {
+public protocol CommandWithUI: CommandWithConfirmation {
   /// The user-visible name of the command.
   func name(centre: Centre) -> String
 
@@ -65,9 +67,6 @@ public protocol CommandWithUI: Command {
   /// An optional help string for the command.
   /// Can be shown in a tooltip or help menu.
   func help(centre: Centre) -> String?
-
-  /// An optional confirmation dialog to show before performing the command.
-  func confirmation(centre: Centre) -> CommandConfirmation?
 
   /// The bundle to use for localization and other resources.
   var bundle: Bundle { get }

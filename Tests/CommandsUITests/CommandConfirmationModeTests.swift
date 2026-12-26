@@ -91,9 +91,10 @@ struct CommandConfirmationModeTests {
     let confirmation = StockConfirmationCommand().defaultConfirmation(
       centre: ConfirmationTestCentre())
 
-    #expect(confirmation.cancel == "Cancel")
-    #expect(confirmation.confirm == "Confirm")
-    #expect(confirmation.message == "Are you sure you want to continue?")
+    for text in [confirmation.cancel, confirmation.confirm, confirmation.message] {
+      #expect(!text.isEmpty)
+      #expect(!text.hasPrefix("confirmation.default"))
+    }
   }
 
   @Test

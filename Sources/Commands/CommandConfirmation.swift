@@ -5,7 +5,10 @@
 
 import Foundation
 
-/// Information needed to display a confirmation dialog for a command.
+/// What to ask the user before performing a command.
+///
+/// A command returns one from `confirmation(centre:)`. `CommandsUI` shows it as a dialog or an
+/// alert, and `CommandsIntents` asks it through Shortcuts or Siri.
 public struct CommandConfirmation: Sendable {
   /// Title shown in the confirmation dialog.
   public let title: String

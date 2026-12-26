@@ -28,7 +28,7 @@ where C.Centre == Centre {
       command: command, centre: centre, confirmation: confirmation, content: content(command))
   }
 
-  /// The group holding the button, hidden on macOS with its command.
+  /// The group holding the button, hidden with its command where the system allows.
   public var body: some ToolbarContent {
     ToolbarItemGroup(placement: placement) { button }
       .commandHidden(button.isHidden)
