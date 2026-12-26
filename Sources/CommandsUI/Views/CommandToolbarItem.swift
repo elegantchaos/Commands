@@ -10,9 +10,10 @@ import SwiftUI
 /// availability changes.
 ///
 /// The button sits in a fixed stack, as `CommandToolbarButton` describes, and the item reads the
-/// command's availability in its own body, never in the caller's toolbar. On macOS the item hides
-/// itself while the command is hidden; elsewhere a hidden command leaves an empty item. Create one
-/// with `toolbarItem(_:placement:confirmation:)`, or its `content:` form for a custom label.
+/// command's availability in its own body, never in the caller's toolbar. The item hides itself
+/// while the command is hidden, on systems that can hide toolbar content; on earlier ones a hidden
+/// command leaves an empty item. Create one with `toolbarItem(_:placement:confirmation:)`, or its
+/// `content:` form for a custom label.
 public struct CommandToolbarItem<C: CommandWithUI, Centre: CommandCentre, Content: View>:
   ToolbarContent
 where C.Centre == Centre {
@@ -32,7 +33,7 @@ where C.Centre == Centre {
       command: command, centre: centre, confirmation: confirmation, content: content(command))
   }
 
-  /// The item holding the button, hidden on macOS with its command.
+  /// The item holding the button, hidden with its command where the system allows.
   public var body: some ToolbarContent {
     ToolbarItem(placement: placement) { button }
       .commandHidden(button.isHidden)
