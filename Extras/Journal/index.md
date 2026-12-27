@@ -1,5 +1,6 @@
 # Development Journal
 
+- [2026-12-27 — Build CommandsUI for tvOS](2026-12-27-tvos-build.md) — Broken since 2.1.0; tvOS is now declared and built by CI.
 - [2026-12-25 — App Intents That Perform Commands](2026-12-25-command-intents.md) — Intents ask for a command’s confirmation.
 - [2026-12-25 — Give Hidden Toolbar Items a Size](2026-12-25-hidden-toolbar-item-size.md)
 - [2026-12-10 — Shared Test Gate](2026-12-10-shared-test-gate.md)

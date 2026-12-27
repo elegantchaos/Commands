@@ -80,20 +80,24 @@
   /// Tests for adapting commands to UIKit menus.
   @MainActor
   struct CommandCentreDelegateTests {
-    /// Verifies that UIKit commands preserve metadata, shortcuts, and command execution.
+    /// Verifies that UIKit commands preserve metadata, execution, and shortcuts where there are any.
     @Test func commandCentreDelegateBuildsAndDispatchesUIKitCommands() async throws {
       let centre = UITestCentre()
       let command = UIKitBackedCommand()
       let delegate = CommandCentreDelegate()
 
       let generatedCommand = delegate.uiCommand(command, centre: centre)
-      let keyCommand = try #require(generatedCommand as? UIKeyCommand)
 
-      #expect(keyCommand.title == "UIKit Command")
-      #expect(keyCommand.image != nil)
-      #expect(keyCommand.discoverabilityTitle == "Perform the UIKit command")
-      #expect(keyCommand.input == "k")
-      #expect(keyCommand.modifierFlags == [.command, .shift])
+      #expect(generatedCommand.title == "UIKit Command")
+      #expect(generatedCommand.image != nil)
+      #expect(generatedCommand.discoverabilityTitle == "Perform the UIKit command")
+      #if os(tvOS)
+        #expect(!(generatedCommand is UIKeyCommand))
+      #else
+        let keyCommand = try #require(generatedCommand as? UIKeyCommand)
+        #expect(keyCommand.input == "k")
+        #expect(keyCommand.modifierFlags == [.command, .shift])
+      #endif
 
       let task = try #require(delegate.performCommand(generatedCommand))
       await task.value
