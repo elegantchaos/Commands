@@ -39,6 +39,19 @@ jobs:
       setup-mode: "release"
       operation: "test"
 
+  tvOS-swift64:
+    name: "tvOS (Swift 6.4, Xcode matching Swift 6.4)"
+    uses: ./.github/workflows/ActionBuilderXcodeJob.yml
+    with:
+      package: "Commands"
+      platform: "tvOS"
+      runner: "xcode-27"
+      swift-version: "6.4"
+      compiler-id: "swift64"
+      preferred-xcode-version: "27.2"
+      setup-mode: "xcode-release"
+      operation: "test"
+
   watchOS-swift64:
     name: "watchOS (Swift 6.4, Xcode matching Swift 6.4)"
     uses: ./.github/workflows/ActionBuilderXcodeJob.yml

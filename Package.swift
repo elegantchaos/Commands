@@ -6,7 +6,7 @@ let package = Package(
 
   defaultLocalization: "en",
 
-  platforms: [.macOS(.v26), .iOS(.v26), .macCatalyst(.v26), .watchOS(.v26)],
+  platforms: [.macOS(.v26), .iOS(.v26), .macCatalyst(.v26), .tvOS(.v26), .watchOS(.v26)],
 
   products: [
     .library(

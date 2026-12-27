@@ -60,24 +60,28 @@
     }
 
     /// Creates a UIKit command that forwards metadata and execution to a command centre.
+    ///
+    /// The item carries the command's keyboard shortcut, except on tvOS, which has none.
     public func uiCommand<C: CommandWithUI>(_ command: C, centre: C.Centre) -> UICommand {
       let token = register(command, centre: centre)
       let selector = #selector(handleCommand(_:))
       let attributes = attributes(for: command, centre: centre)
       let image = UIImage(icon: command.icon(centre: centre))
 
-      if let shortcut = command.shortcut {
-        return UIKeyCommand(
-          title: command.name(centre: centre),
-          image: image,
-          action: selector,
-          input: String(shortcut.key.character),
-          modifierFlags: shortcut.modifiers.uiKeyModifierFlags,
-          propertyList: token,
-          discoverabilityTitle: command.help(centre: centre),
-          attributes: attributes
-        )
-      }
+      #if !os(tvOS)
+        if let shortcut = command.shortcut {
+          return UIKeyCommand(
+            title: command.name(centre: centre),
+            image: image,
+            action: selector,
+            input: String(shortcut.key.character),
+            modifierFlags: shortcut.modifiers.uiKeyModifierFlags,
+            propertyList: token,
+            discoverabilityTitle: command.help(centre: centre),
+            attributes: attributes
+          )
+        }
+      #endif
 
       return UICommand(
         title: command.name(centre: centre),
@@ -199,24 +203,26 @@
     }
   }
 
-  /// UIKit conversion for SwiftUI keyboard-shortcut modifiers.
-  extension EventModifiers {
-    /// Equivalent UIKit key-command flags.
-    fileprivate var uiKeyModifierFlags: UIKeyModifierFlags {
-      var result: UIKeyModifierFlags = []
-      if contains(.shift) {
-        result.insert(.shift)
+  #if !os(tvOS)
+    /// UIKit conversion for SwiftUI keyboard-shortcut modifiers.
+    extension EventModifiers {
+      /// Equivalent UIKit key-command flags.
+      fileprivate var uiKeyModifierFlags: UIKeyModifierFlags {
+        var result: UIKeyModifierFlags = []
+        if contains(.shift) {
+          result.insert(.shift)
+        }
+        if contains(.command) {
+          result.insert(.command)
+        }
+        if contains(.control) {
+          result.insert(.control)
+        }
+        if contains(.option) {
+          result.insert(.alternate)
+        }
+        return result
       }
-      if contains(.command) {
-        result.insert(.command)
-      }
-      if contains(.control) {
-        result.insert(.control)
-      }
-      if contains(.option) {
-        result.insert(.alternate)
-      }
-      return result
     }
-  }
+  #endif
 #endif
