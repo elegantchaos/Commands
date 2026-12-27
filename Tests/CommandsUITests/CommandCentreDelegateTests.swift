@@ -163,7 +163,7 @@
       #expect(menu.identifier == identifier)
       #expect(menu.options.contains(.displayInline))
       #expect(menu.children.count == 1)
-      #expect(menu.children.first is UIKeyCommand)
+      #expect(menu.children.first is UICommand)
     }
 
     /// Verifies that command availability is represented by UIKit menu attributes.
